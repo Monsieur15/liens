@@ -24,16 +24,21 @@
 <div><img src="https://i.ytimg.com/vi/XQzR9O1LEUo/maxresdefault.jpg" alt=""><p>Tibo InShape nous demande de critiquer sa salle de sport</p><a href="https://youtu.be/XQzR9O1LEUo">Ouvrir sur YouTube</a></div>
 <script>
 (function () {
-  var id = "XQzR9O1LEUo", web = "https://youtu.be/" + id, agent = navigator.userAgent;
+  var id = "XQzR9O1LEUo", web = "https://youtu.be/" + id, agent = navigator.userAgent, opened = false;
   var app = /android/i.test(agent)
     ? "intent://www.youtube.com/watch?v=" + id + "#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
     : /iphone|ipad|ipod/i.test(agent) ? "vnd.youtube://watch?v=" + id : null;
   if (!app) { window.location.replace(web); return; }
-  var left = false;
-  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
-  window.addEventListener("pagehide", function () { left = true; });
-  window.location.href = app;
-  setTimeout(function () { if (!left) window.location.href = web; }, 1800);
+  function left() { opened = true; }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) left(); });
+  window.addEventListener("pagehide", left);
+  // Même enchaînement que Reco.to : iframe vers l'app, puis lien direct, puis la vidéo dans le navigateur.
+  var frame = document.createElement("iframe");
+  frame.style.cssText = "display:none;width:0;height:0;border:0";
+  frame.src = app;
+  document.body.appendChild(frame);
+  setTimeout(function () { if (!document.hidden) window.location.href = app; }, 50);
+  setTimeout(function () { if (!opened && !document.hidden) window.location.href = web; }, 2500);
 })();
 </script>
 </body>
