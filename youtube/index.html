@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Denis Gallois sur YouTube</title>
+<meta name="description" content="Toutes mes vidéos muscu et nutrition">
+<meta property="og:title" content="Denis Gallois sur YouTube">
+<meta property="og:description" content="Toutes mes vidéos muscu et nutrition">
+<meta property="og:url" content="https://liens.galdencoaching.com/youtube/">
+<meta property="og:image" content="https://liens.galdencoaching.com/youtube/denis.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Denis Gallois">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://liens.galdencoaching.com/youtube/denis.jpg">
+<noscript><meta http-equiv="refresh" content="0;url=https://www.youtube.com/@denisgallois"></noscript>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f0f0f;color:#fff;font:16px -apple-system,system-ui,sans-serif;text-align:center}a{color:#fff;background:#ff0033;padding:14px 22px;border-radius:999px;text-decoration:none;display:inline-block;margin-top:14px;font-weight:600}img{width:min(46vw,180px);border-radius:50%}p{font-size:20px;font-weight:600;margin:18px 0 0}small{display:block;margin:18px 24px 0;color:#aaa;font-size:14px;line-height:1.4}small[hidden]{display:none}</style>
+</head>
+<body>
+<div><img src="denis.jpg" alt=""><p>Denis Gallois</p><a id="open" href="https://www.youtube.com/@denisgallois">Ouvrir sur YouTube</a><small id="hint" hidden>Si rien ne s'ouvre : menu ••• en haut à droite, puis « Ouvrir dans le navigateur ».</small></div>
+<script>
+(function () {
+  var path = "www.youtube.com/channel/UC_jkjlLfrb7_cJ-8Rq4Djvw", web = "https://www.youtube.com/@denisgallois";
+  var agent = navigator.userAgent, opened = false;
+  var app = /android/i.test(agent)
+    ? "intent://" + path + "#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
+    : /iphone|ipad|ipod/i.test(agent) ? "vnd.youtube://" + path : null;
+  if (!app) { window.location.replace(web); return; }
+  function left() { opened = true; }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) left(); });
+  window.addEventListener("pagehide", left);
+  function fallback(delay) { setTimeout(function () { if (!opened && !document.hidden) window.location.href = web; }, delay); }
+  // Un vrai appui sur le bouton passe mieux que l'ouverture automatique : il vise l'app aussi.
+  document.getElementById("open").addEventListener("click", function (e) {
+    e.preventDefault(); opened = false; window.location.href = app; fallback(2500);
+  });
+  // Même enchaînement que les liens vidéo : iframe vers l'app, puis lien direct, puis la chaîne dans le navigateur.
+  var frame = document.createElement("iframe");
+  frame.style.cssText = "display:none;width:0;height:0;border:0";
+  frame.src = app;
+  document.body.appendChild(frame);
+  setTimeout(function () { if (!document.hidden) window.location.href = app; }, 50);
+  // TikTok bloque souvent l'ouverture automatique : on garde la page avec le bouton au lieu d'afficher YouTube dans TikTok.
+  if (/tiktok|musical_ly|bytedance|trill/i.test(agent)) document.getElementById("hint").hidden = false;
+  else fallback(2500);
+})();
+</script>
+</body>
+</html>
